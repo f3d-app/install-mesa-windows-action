@@ -27,7 +27,7 @@ jobs:
       run: |
         mkdir f3d
         cd f3d
-        curl.exe -L --output f3d.zip --url https://github.com/f3d-app/f3d/releases/download/v4.0.1/F3D-4.0.1-Windows-x86_64.zip
+        curl.exe -L --output f3d.zip --url https://github.com/f3d-app/f3d/releases/download/nightly/F3D-4.0.1-123-gd047535b-Windows-x86_64.zip
         C:\'Program Files'\7-Zip\7z.exe x f3d.zip
 
     - name: Download and extract data and baselines
@@ -35,8 +35,8 @@ jobs:
       run: |
         mkdir data
         cd data
-        curl.exe -L --output cow.vtp --url https://github.com/f3d-app/f3d-superbuild/raw/refs/tags/v4.0.1/testing/data/cow.vtp
-        curl.exe -L --output TestSimple.png --url https://github.com/f3d-app/f3d-superbuild/raw/refs/tags/v4.0.1/testing/baselines/TestSimple.png
+        curl.exe -L --output cow.vtp --url https://github.com/f3d-app/f3d-superbuild/raw/refs/tags/nightly/testing/data/cow.vtp
+        curl.exe -L --output TestSimple.png --url https://media.githubusercontent.com/media/f3d-app/f3d-superbuild/nightly/testing/baselines/TestSimple.png
 
     - name: Checkout
       uses: actions/checkout@v7
@@ -48,8 +48,12 @@ jobs:
       uses: ./source/
       with:
         implementation: ${{matrix.implementation}}
-        path: ${{github.workspace}}/f3d/F3D-4.0.1-Windows-x86_64/bin
+        path: ${{github.workspace}}/f3d/F3D-4.0.1-123-gd047535b-Windows-x86_64/bin
 
     - name: Check F3D can render with success using OpenGL
       shell: bash
-      run: ./f3d/F3D-4.0.1-Windows-x86_64/bin/f3d.exe ./data/cow.vtp --resolution=300,300 --rendering-backend=wgl --reference=./data/TestSimple.png
+      run: ./f3d/F3D-4.0.1-123-gd047535b-Windows-x86_64/bin/f3d.exe ./data/cow.vtp --resolution=300,300 --rendering-backend=wgl --reference=./data/TestSimple.png
+
+    - name: Check F3D can render with success using EGL
+      shell: bash
+      run: ./f3d/F3D-4.0.1-123-gd047535b-Windows-x86_64/bin/f3d.exe ./data/cow.vtp --resolution=300,300 --rendering-backend=egl --reference=./data/TestSimple.png
